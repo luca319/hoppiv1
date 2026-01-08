@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucas Ho - Hoppi DTC Interview Wiki</title>
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React & Babel for Logic -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.875rem; border: 1px solid #e2e8f0; }
+        .prose th, .prose td { padding: 0.75rem; border: 1px solid #e2e8f0; text-align: left; }
+        .prose th { background-color: #f8fafc; font-weight: 700; }
+        .prose blockquote { border-left: 4px solid #cbd5e1; padding-left: 1rem; margin-left: 0; font-style: italic; color: #475569; }
+        ::selection { background: #dbeafe; }
+        .sidebar-scroll::-webkit-scrollbar { width: 4px; }
+        .sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+        .sidebar-scroll::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useMemo, useEffect } = React;
+
+        const STUDY_DATA = [
+          {
+            section: "OPENING / ICE-BREAKER QUESTIONS",
+            items: [
+              { id: "q1", question: "1. Tell me about yourself.", answer: `I'm a digital marketing professional with over 13 years of experience driving growth across e-commerce, FinTech, telecommunications, and insurance sectors. My career has been defined by one thing: delivering measurable results through data-driven optimization.
+Most recently at AEON Insurance Brokers, I built their digital marketing function from scratch—developing SEO strategies that generated over 42,000 impressions and creating digital onboarding systems that improved team efficiency by 90%.
+Before that, at CW Tech, I achieved a 38% conversion rate—three times the industry standard—while reducing customer acquisition costs by 47%. And at Qoo10, I worked directly in e-commerce, generating RM500K in additional revenue through A/B testing and conversion optimization.
+What excites me about this role at Hoppi is the opportunity to apply my CRO and lifecycle marketing expertise to a DTC brand. I'm particularly drawn to the challenge of optimizing the full funnel—from Shopify and TikTok Shop to CRM retention strategies.` },
+              { id: "q2", question: "2. Walk me through your resume.", answer: `I started my career in 2010 at Emerge Systems, a cloud hosting company, where I learned the fundamentals of B2B sales and client relationship management. I achieved 93% client retention and generated RM100K in recurring revenue.
+From there, I moved to Qoo10 in 2013—my first deep dive into e-commerce. This is where I developed my passion for conversion optimization. I improved conversion rates by 32% and generated RM500K in additional revenue through SEO, retargeting, and A/B testing.
+In 2015, I joined Opusin, a digital agency, as Head of Digital Strategy. Managing 10+ client portfolios taught me how to deliver results across different industries. I increased client ROI by 63% and organic traffic by 187%, maintaining a 97% retention rate.
+Then I joined Digi Telecommunications in 2017, where I focused on digital revenue. I grew digital channel revenue by 34% YoY while reducing acquisition costs by 28%. I also collaborated closely with data science teams on customer segmentation.
+In 2019, I became Head of Digital Marketing at CW Tech, a FinTech startup. This role sharpened my conversion optimization skills—I achieved 38% conversion rate, 3x the industry benchmark, and cut acquisition costs by 47%.
+Currently, I'm at AEON Insurance Brokers, where I've built their entire digital presence from zero, including their first corporate website and digital onboarding systems.
+Now I'm looking to bring all this experience—especially my e-commerce and CRO expertise—back to a DTC environment like Hoppi.` },
+              { id: "q3", question: "3. Why are you looking for a new opportunity?", answer: `I've accomplished what I set out to do at AEON—building their digital function from the ground up, establishing their web presence, and creating systems that dramatically improved efficiency.
+Now I'm looking for my next challenge. I want to return to a fast-paced e-commerce environment where I can focus on what I do best: conversion optimization, funnel analysis, and driving measurable growth.
+The DTC space is where I see the most exciting opportunities right now. The combination of Shopify, TikTok Shop, and CRM lifecycle marketing at Hoppi is exactly the kind of integrated challenge I'm looking for.` },
+              { id: "q4", question: "4. What do you know about Hoppi?", answer: `Hoppi is a Malaysian DTC brand in the baby and maternal care space, focusing on products like diapers and baby essentials. You've built a strong presence on both your Shopify website and marketplaces, and you're now expanding into TikTok Shop as a growth channel.
+What stands out to me is your focus on quality and the direct relationship with customers. DTC brands like Hoppi have a unique advantage—you own the customer data and relationship, which allows for personalized experiences and stronger retention.
+I've looked at your website and social presence, and I can see there's a solid foundation. I'm excited about the opportunity to optimize that further and help scale the DTC channel.` },
+              { id: "q5", question: "5. Why do you want to work for Hoppi specifically?", answer: `Three reasons:
+First, the role itself is a perfect match for my skills. It combines everything I'm best at—CRO, data analytics, CRM lifecycle, and cross-functional collaboration—into one position.
+Second, I'm genuinely interested in the DTC model. Having worked in marketplaces at Qoo10 and seen the power of owning customer relationships, I believe DTC is the future. Hoppi is well-positioned in this space.
+Third, the baby care category is recession-resistant and has strong repeat purchase potential. From a marketing perspective, that's exciting because it means lifecycle and retention strategies can have a massive impact on revenue. That's exactly where I want to focus my energy.` }
+            ]
+          },
+          {
+            section: "EXPERIENCE & BACKGROUND",
+            items: [
+              { id: "q6", question: "6. What attracted you to digital marketing?", answer: `Honestly, it was the measurability. Early in my career, I was fascinated by the idea that you could track exactly what was working and what wasn't. Unlike traditional marketing, digital allows you to test, learn, and optimize in real-time.
+I remember running my first A/B test at Qoo10 and seeing a 15% lift in conversions just from changing a button color and CTA text. That moment hooked me. The ability to directly tie marketing efforts to revenue is what keeps me passionate about this field.` },
+              { id: "q7", question: "7. How many years have you been in e-commerce/DTC marketing?", answer: `I have direct e-commerce experience from my time at Qoo10 (2013-2015), where I worked on marketplace optimization, conversion rate improvement, and revenue generation. That's 2 years of dedicated e-commerce work.
+Beyond that, my experience at Digi, CW Tech, and Opusin all involved digital commerce elements—whether it's optimizing digital product purchases, driving online conversions, or managing performance marketing for e-commerce clients.
+In total, I'd say about 6-7 years of my 13+ year career has been directly connected to e-commerce and online revenue optimization.` },
+              { id: "q8", question: "8. Which industries have you worked in?", answer: `I've worked across five main industries:
+- E-Commerce (Qoo10) - Marketplace optimization and conversion
+- Telecommunications (Digi) - Digital products and services
+- FinTech (CW Tech) - B2B business loans
+- Insurance/InsureTech (AEON) - Digital distribution
+- Agency (Opusin) - Multi-client across various sectors
+This diversity is actually a strength—I've seen what works across different business models and customer types, and I can apply those cross-industry learnings to Hoppi.` },
+              { id: "q9", question: "9. What's your experience with Shopify?", answer: `I'll be transparent—I haven't managed a Shopify store directly in a professional capacity. However, I have extensive experience with e-commerce platforms and CMS management from my time at Qoo10 and through agency work at Opusin.
+The principles of e-commerce optimization are platform-agnostic: product page optimization, checkout flow, mobile experience, page speed, and conversion funnels. I've also familiarized myself with Shopify's ecosystem—including its analytics, app integrations, and CRO tools like Hotjar.
+My learning curve will be on the specific Shopify UI and backend, not on the strategic principles. I'm confident I can get up to speed within the first two weeks.` },
+              { id: "q10", question: "10. Have you managed a TikTok Shop before?", answer: `Not directly, but I've managed social commerce initiatives and have experience with TikTok advertising. At Digi, I worked on integrating digital channels with sales touchpoints, which is conceptually similar to TikTok Shop's model of content-to-commerce.
+I've been actively studying TikTok Shop—understanding the seller center, affiliate programs, live selling, and how to optimize product listings for the platform. I'm also familiar with working with influencers and UGC creators from my agency experience.
+What I bring is strong fundamentals in funnel optimization and the ability to ensure consistency between TikTok content, TikTok Shop, and the main website—which is exactly what the JD calls for.` },
+              { id: "q11", question: "11. Your most recent role is in insurance—why are you transitioning to FMCG/DTC?", answer: `Great question. While the industry is different, the core skills are identical: digital marketing, conversion optimization, customer journey mapping, and cross-functional collaboration.
+At AEON, I built digital systems from scratch and optimized customer onboarding—essentially the same challenge as optimizing an e-commerce funnel. The difference is the purchase cycle and product type.
+Frankly, I miss the faster pace of e-commerce. Insurance has longer sales cycles. DTC allows for rapid testing, immediate feedback, and the satisfaction of seeing daily revenue impact from your optimization work. That's where I thrive.` },
+              { id: "q12", question: "12. I see a gap between CW Tech (2020) and AEON (2023). What happened?", answer: `During 2020-2022, I was affected by the pandemic like many professionals. CW Tech, being a FinTech startup focused on B2B loans, was hit hard when businesses struggled. The company downsized significantly.
+I used that time productively—I did freelance consulting work for a few clients, upskilled in areas like advanced analytics and marketing automation, and took time to reassess my career direction.
+When AEON approached me with the opportunity to build their digital marketing function from zero, it was the right challenge at the right time. I'm proud of what I built there, and now I'm ready for the next chapter.` },
+              { id: "q13", question: "13. You've been in senior/head roles—are you okay with this being a specialist position?", answer: `Absolutely. Title matters less to me than the actual work and impact I can have.
+What I see in this role is significant ownership over the DTC channel—Shopify, TikTok Shop, CRM, and CRO. That's a substantial scope with direct revenue impact.
+I'm at a stage where I want to be hands-on with execution, not just strategy and management. This role offers exactly that—the chance to directly optimize, test, and drive results. That's more appealing to me than managing a large team right now.` },
+              { id: "q14", question: "14. Your experience seems more B2B (CW Tech, Emerge)—how does that translate to DTC?", answer: `While I do have B2B experience, I'd push back slightly on the characterization. My time at Qoo10 was pure B2C e-commerce. Digi was consumer-facing digital products. Opusin involved clients across B2B and B2C.
+That said, the B2B experience at CW Tech actually sharpened skills that are highly relevant to DTC:
+- Conversion optimization: We achieved 38% conversion in a high-consideration purchase. Applying those principles to lower-consideration DTC products should yield strong results.
+- Funnel analysis: B2B funnels are complex and every drop-off matters. I bring that rigor to DTC.
+- Data-driven decision making: Same approach regardless of audience.
+The customer psychology differs, but the methodology translates directly.` },
+              { id: "q15", question: "15. What's the biggest e-commerce platform you've managed in terms of revenue?", answer: `At Qoo10, I was responsible for marketing initiatives that contributed to overall platform revenue in the millions. My direct attribution was RM500K in additional annual revenue from my optimization work.
+At Digi, I managed digital channel revenue growth—we achieved 34% YoY growth, which represented significant revenue figures given Digi's scale.
+While I haven't disclosed exact numbers due to confidentiality, I'm comfortable working with revenue targets in the six to seven-figure range and understand the pressure that comes with P&L accountability.` },
+              { id: "q16", question: "16. You don't have direct Shopify experience on your CV—how will you hit the ground running?", answer: `Three ways:
+First, I'll front-load my learning. I've already started familiarizing myself with Shopify's admin interface, analytics, and common apps. I plan to complete Shopify's partner training before my start date.
+Second, the strategic skills are already there. Product page optimization, checkout flow, mobile UX, A/B testing—these are platform-agnostic. The JD mentions working with an agency on website optimization, so I won't be alone in execution.
+Third, I'll set up structured onboarding. In my first week, I'll audit the current Shopify setup, map all existing flows and integrations, and identify quick wins. By week two, I'll be executing.
+The learning curve is the platform mechanics, not the marketing strategy. That I bring from day one.` },
+              { id: "q17", question: "17. Your Qoo10 experience was 10 years ago—isn't e-commerce very different now?", answer: `The tools have evolved—Shopify has matured, TikTok Shop didn't exist—but the fundamentals haven't changed:
+- Reduce friction in the purchase journey
+- Optimize for mobile
+- Test everything
+- Personalize where possible
+- Focus on customer lifetime value
+What HAS changed, and what I've stayed current on:
+- Social commerce integration (TikTok Shop)
+- First-party data importance (post-iOS14)
+- Attribution complexity
+- Video-first content strategies
+I've kept up through continuous learning, industry content, and applying these principles in my more recent roles. My Digi and CW Tech experience (2017-2020) are more recent proof points of modern digital marketing execution.` },
+              { id: "q18", question: "18. You've never managed TikTok Shop—why should we hire you over someone who has?", answer: `Because TikTok Shop expertise alone isn't enough. What you need is someone who can:
+- Optimize the full funnel from awareness to purchase—that's my strength
+- Integrate channels so TikTok, website, and CRM work together seamlessly
+- Analyze data to find opportunities others miss
+- Move fast and execute while iterating
+TikTok Shop's seller center can be learned in a week. Building a coherent DTC strategy that drives profitable growth takes years of experience—which I have.
+Additionally, my experience working with influencers at Opusin and managing digital commerce at Digi gives me the foundational understanding of content-to-commerce that TikTok Shop requires.` },
+              { id: "q19", question: "19. Most of your experience is agency-side or corporate—DTC startups move faster. Can you keep up?", answer: `I thrive in fast-paced environments. At CW Tech, we were a small team moving at startup speed—testing campaigns, iterating weekly, and wearing multiple hats. I loved it.
+At AEON, I built everything from scratch with minimal resources, which required startup-like agility within a corporate structure.
+Agency experience at Opusin also prepared me for speed—managing multiple clients with competing deadlines taught me to prioritize ruthlessly and execute quickly.
+I'm actually looking forward to the pace. Slower environments don't bring out my best work.` }
+            ]
+          },
+          {
+            section: "JD-SPECIFIC: SHOPIFY & WEBSITE CRO",
+            items: [
+              { id: "q20", question: "20. What does CRO mean to you?", answer: `CRO—Conversion Rate Optimization—is the systematic process of increasing the percentage of visitors who take a desired action on your website.
+But to me, it's more than just conversion rate. It's about understanding customer behavior deeply enough to remove friction and create compelling reasons to act. It combines psychology, data analysis, UX design, and rigorous testing.
+The goal isn't just to improve a number—it's to create a better experience that naturally leads to more conversions.` },
+              { id: "q21", question: "21. What elements of a product page are most important for conversion?", answer: `In order of impact:
+1. Product images - High quality, multiple angles, lifestyle shots, zoom capability
+2. Price and value proposition - Clear pricing, any discounts visible, bundle options
+3. Product title and description - Benefit-focused, scannable, addresses objections
+4. Social proof - Reviews, ratings, testimonials, trust badges
+5. Add to cart CTA - Prominent, contrasting color, above the fold
+6. Urgency/scarcity - Stock levels, limited offers (used ethically)
+7. Mobile experience - Thumb-friendly buttons, fast loading
+8. Shipping and returns info - Visible, transparent, no surprises
+For baby products specifically, I'd add safety certifications and ingredient transparency as critical trust elements.` },
+              { id: "q22", question: "22. What's the difference between bounce rate and exit rate?", answer: `Bounce rate is the percentage of visitors who land on a page and leave without taking any action or viewing any other page. It's a single-page session.
+Exit rate is the percentage of visitors who leave your site from a specific page, but they may have viewed other pages first.
+Example:
+- User lands on homepage → leaves immediately = Bounce
+- User views homepage → product page → checkout → leaves checkout = Exit (from checkout)
+Both matter, but for different reasons. High bounce rate on landing pages suggests poor relevance or UX. High exit rate on checkout suggests friction in the purchase flow.` },
+              { id: "q23", question: "23. Walk me through how you would audit a Shopify store for conversion issues.", answer: `Week 1: Data Gathering
+1. Set up/verify GA4 and Shopify Analytics tracking
+2. Install Hotjar or similar for heatmaps and session recordings
+3. Pull 3-6 months of data on traffic, conversion, and revenue
+
+Week 1-2: Quantitative Analysis
+4. Map the full funnel: Homepage → Collection → PDP → Cart → Checkout → Purchase
+5. Identify biggest drop-off points (where are we losing people?)
+6. Segment by device (mobile vs desktop), traffic source, and customer type (new vs returning)
+7. Analyze page speed (Core Web Vitals)
+
+Week 2: Qualitative Analysis
+8. Watch 50+ session recordings, especially from people who abandoned
+9. Review heatmaps for each key page
+10. Go through the purchase flow myself on mobile and desktop
+11. Review customer support tickets and common complaints
+
+Week 2-3: Competitive Analysis
+12. Mystery shop 3-5 competitors
+13. Note UX patterns, trust elements, and checkout flows
+
+Week 3: Prioritization
+14. Create a prioritized list of issues with estimated impact
+15. Develop a testing roadmap based on traffic/impact` },
+              { id: "q24", question: "24. How would you optimize a checkout flow to reduce cart abandonment?", answer: `I'd approach this systematically:
+Reduce friction:
+- Guest checkout option (don't force account creation)
+- Progress indicator (step 1 of 3)
+- Auto-fill address using postal code
+- Save cart for logged-in users
+
+Build trust:
+- Security badges visible
+- Clear return policy at checkout
+- Display customer support contact
+
+Remove surprises:
+- Show shipping costs early (or on cart page)
+- No hidden fees
+- Delivery date estimation
+
+Recovery mechanisms:
+- Exit-intent popup with discount
+- Abandoned cart email sequence (1hr, 24hr, 72hr)
+- SMS recovery for opted-in customers
+
+Technical:
+- Optimize page load speed
+- Reduce form fields to minimum
+- Multiple payment options (card, e-wallet, BNPL)
+I'd also analyze specifically WHERE in checkout people drop off—is it shipping, payment, or review step?` },
+              { id: "q25", question: "25. What A/B tests would you prioritize on a product detail page?", answer: `Based on typical impact, I'd prioritize:
+- CTA button - Color, text ("Add to Cart" vs "Buy Now"), size, position
+- Social proof placement - Reviews above vs below fold, star ratings in header
+- Price presentation - Strikethrough pricing, bundle discounts, subscription savings
+- Image gallery - Order of images, video inclusion, lifestyle vs product shots
+- Product description - Length, format (bullets vs paragraphs), benefit emphasis
+- Trust elements - Badges, guarantees, certifications
+- Urgency elements - Stock counters, timer for promotions
+- Mobile-specific - Sticky add-to-cart button, swipe vs tap image gallery
+I'd run tests based on traffic volume—with limited traffic, focus on high-impact, above-fold elements first.` },
+              { id: "q26", question: "26. How do you balance mobile vs. desktop optimization?", answer: `Start with mobile. For most DTC brands, 65-75% of traffic is mobile. Hoppi's demographic (parents, likely moms) are probably even more mobile-heavy.
+My approach:
+- Design mobile-first - Every change starts with mobile consideration
+- Track separately - Monitor conversion rates by device in all reports
+- Prioritize by revenue - If mobile is 70% of traffic but only 40% of revenue, there's a mobile conversion problem to solve
+- Test on real devices - Not just browser simulation
+Key mobile considerations:
+- Thumb-friendly tap targets
+- Fast loading on 4G
+- Simplified navigation
+- Sticky elements (cart, CTA)
+- Minimal form input
+Desktop shouldn't be ignored—often higher AOV—but mobile gets priority in optimization efforts.` },
+              { id: "q27", question: "27. What tools have you used for heatmaps and session recordings?", answer: `I have experience with:
+Heatmaps/Session Recording:
+- Hotjar (most extensively)
+- Crazy Egg
+- Microsoft Clarity (free alternative)
+
+A/B Testing:
+- Google Optimize (now sunset)
+- VWO
+- Optimizely
+
+Analytics:
+- Google Analytics (UA and GA4)
+- Shopify Analytics
+- Google Data Studio (Looker Studio)
+
+Page Speed:
+- Google PageSpeed Insights
+- GTmetrix
+- Lighthouse
+For a startup environment, I'd recommend Hotjar for heatmaps (affordable with good features) and using Shopify's native A/B testing or a tool like Convert for testing.` },
+              { id: "q28", question: "28. How do you approach landing page optimization for seasonal campaigns?", answer: `Pre-Campaign (2-3 weeks before):
+- Create dedicated landing page (not just homepage)
+- Match messaging to ad creative for consistency
+- Simplify—one clear objective per page
+- Ensure mobile optimization
+- Set up specific tracking (UTM parameters, events)
+
+Design Principles:
+- Hero section with clear value proposition
+- Strong visual hierarchy
+- Social proof visible early
+- Minimal navigation (reduce distractions)
+- Clear, repeated CTAs
+- Urgency elements (countdown, limited stock)
+
+During Campaign:
+- Monitor real-time if traffic volume allows
+- Have variants ready to swap if performance is poor
+- Watch for technical issues (page speed under load)
+
+Post-Campaign:
+- Full analysis—what worked?
+- Document learnings for next seasonal campaign
+- Archive page for potential reuse` },
+              { id: "q29", question: "29. Our conversion rate is 1.5%. The industry benchmark is 2.5%. You have 90 days—what's your action plan?", answer: `Days 1-14: Diagnose
+- Deep dive into analytics—where exactly are we losing people?
+- Session recordings and heatmaps on key pages
+- Identify top 3 biggest leaks in the funnel
+- Quick technical audit (page speed, mobile UX, broken elements)
+
+Days 15-30: Quick Wins
+- Fix any technical issues (speed, errors)
+- Implement low-effort/high-impact changes (CTAs, trust badges, copy)
+- Set up abandoned cart recovery flows if not existing
+- Target: 0.2-0.3% lift
+
+Days 31-60: Structured Testing
+- Run A/B tests on highest-impact pages (PDP, cart, checkout)
+- Prioritize based on traffic volume and potential impact
+- Test 2-3 things simultaneously if traffic allows
+- Target: Additional 0.3-0.4% lift
+
+Days 61-90: Optimization & Systems
+- Analyze test results, implement winners
+- Focus on checkout optimization
+- Improve product page content based on learnings
+- Target: Additional 0.2-0.3% lift
+
+Expected outcome: 2.2-2.5% conversion rate by day 90, with a testing system in place for continued improvement.` },
+              { id: "q30", question: "30. We run an A/B test and the \"worse\" design wins. Stakeholders don't believe it. What do you do?", answer: `This happens more often than people think. Here's my approach:
+First, validate the test:
+- Was there statistical significance? (95%+ confidence)
+- Was sample size sufficient?
+- Was the test running long enough (at least 2 weeks, covering different days)?
+- Were there any external factors that skewed results?
+
+If the test is valid:
+- Show the data clearly - Visualize the results in a way that's easy to understand
+- Acknowledge the surprise - "I was surprised too, but the data is clear"
+- Explain possible reasons - Users often behave differently than we expect; our preferences ≠ customer preferences
+- Quantify the impact - "This 'worse' design would generate RM X more revenue annually"
+- Propose a compromise - "Let's run it for 2 more weeks to confirm, then decide"
+Key principle: We're not designing for ourselves. We're designing for customers. Data beats opinions.` },
+              { id: "q31", question: "31. How would you optimize a site without touching the code or design (only content/copy)?", answer: `Plenty of impact possible with content alone:
+Product Pages:
+- Rewrite descriptions to be benefit-focused, not feature-focused
+- Add FAQs that address common objections
+- Improve image alt-text for SEO
+- Add or enhance user reviews (request reviews from customers)
+
+Homepage:
+- Sharpen headline and value proposition
+- Update hero banner messaging
+- Improve category descriptions
+
+Collection Pages:
+- Write compelling category descriptions
+- Optimize meta titles and descriptions for SEO
+
+Checkout:
+- Improve microcopy (button text, error messages)
+- Add reassurance copy near payment fields
+
+Site-wide:
+- Improve meta descriptions (impacts CTR from search)
+- Add trust-building copy ("Free shipping over RM X")
+- Implement urgency copy where appropriate
+
+CRM:
+- Improve email subject lines
+- Rewrite email flows with better copy` },
+              { id: "q32", question: "32. What's your framework for prioritizing CRO experiments when you have limited traffic?", answer: `With limited traffic, you need to be strategic because tests take longer to reach significance. I use the ICE framework:
+- Impact: How much will this improve conversion if it wins?
+- Confidence: How sure am I this will work (based on data, best practices)?
+- Ease: How easy is it to implement?
+
+Additional rules for low-traffic sites:
+- Focus on high-traffic pages only - Don't test on pages with 100 visitors/month
+- Test big changes, not small tweaks - Button color won't move the needle enough
+- Lengthen test duration - 4+ weeks instead of 2
+- Accept lower confidence sometimes - 90% vs 95% for directional insights
+- Use qualitative data more - Session recordings, surveys, user testing to supplement
+- Consider sequential testing - Before/after instead of simultaneous A/B
+
+Prioritization order:
+1. Checkout (highest intent, every improvement = money)
+2. Product pages (most traffic, direct conversion impact)
+3. Cart page
+4. Landing pages (for campaigns)` }
+            ]
+          },
+          {
+            section: "JD-SPECIFIC: TIKTOK SHOP & SOCIAL COMMERCE",
+            items: [
+              { id: "q33", question: "33. What's your understanding of TikTok Shop?", answer: `TikTok Shop is TikTok's native e-commerce platform that allows brands to sell products directly within the TikTok app. It creates a seamless content-to-commerce experience.
+Key components:
+- Product listings in a seller center (similar to Shopee/Lazada)
+- Shoppable videos where products are tagged
+- Live shopping with real-time purchasing
+- Affiliate program where creators promote products for commission
+- Shop tab on brand profiles
+What makes it unique is the integration with content—users can discover products through entertaining videos rather than search-based shopping. It's impulse-driven and discovery-based.
+For baby products, I see huge potential—parenting content is popular, and moms are active on TikTok seeking recommendations.` },
+              { id: "q34", question: "34. Have you worked with influencers or UGC creators before?", answer: `Yes, extensively at Opusin where I managed influencer campaigns for multiple clients. This included:
+- Identifying and vetting influencers
+- Negotiating rates and deliverables
+- Briefing creators on brand guidelines
+- Tracking performance and attribution
+- Managing relationships for ongoing partnerships
+I've worked with both macro-influencers (50K+ followers) and micro-influencers (5-50K), and honestly found micro-influencers often deliver better ROI due to higher engagement rates and authenticity.
+For UGC specifically, I've briefed creators on content requirements and managed the asset collection process for use in paid ads.` },
+              { id: "q35", question: "35. What makes TikTok commerce different from traditional e-commerce?", answer: `Several fundamental differences:
+Discovery vs. Search:
+- Traditional e-commerce: User searches for product → finds it → buys
+- TikTok: User is entertained → discovers product → impulse buys
+
+Content is the Storefront:
+- Traditional: Product page is king
+- TikTok: Video content is king; product page is just the final step
+
+Trust Mechanism:
+- Traditional: Reviews, brand reputation
+- TikTok: Creator endorsement, authenticity, social proof through comments
+
+Purchase Motivation:
+- Traditional: Need-based ("I need diapers")
+- TikTok: Want-based + social validation ("This mom loves these diapers")
+
+Funnel Compression:
+- Traditional: Multi-step funnel
+- TikTok: Awareness → Purchase can happen in seconds
+This requires different optimization strategies—content quality matters more than traditional product photography.` },
+              { id: "q36", question: "36. How would you optimize product listings on TikTok Shop?", answer: `Title Optimization:
+- Lead with key benefits, not brand name
+- Include searchable keywords
+- Keep concise but descriptive
+
+Images:
+- Lead image should be lifestyle, not just product
+- Show product in use (baby wearing diaper, mom with product)
+- Include size/dimension reference
+
+Product Video:
+- Essential—listings with video perform better
+- 15-30 seconds, show key benefits
+- Can repurpose from UGC content
+
+Pricing Strategy:
+- Bundle options (multi-pack discounts)
+- Consider TikTok-exclusive pricing
+- Show savings clearly
+
+Description:
+- Benefit-focused bullet points
+- Address common questions
+- Include keywords naturally
+
+Categories and Tags:
+- Accurate categorization for discoverability
+- Use all available attributes
+
+Reviews:
+- Actively request reviews post-purchase
+- Respond to questions quickly` },
+              { id: "q37", question: "37. How do you ensure funnel consistency between TikTok ads, TikTok Shop, and website?", answer: `Funnel consistency is critical—drop-off happens when there's disconnection.
+Messaging Consistency:
+- Same value proposition across all touchpoints
+- If ad says "50% off," landing page must show 50% off immediately
+- Visual consistency (colors, imagery, tone)
+
+Tracking Setup:
+- Proper UTM parameters on all links
+- TikTok pixel on website
+- Clear attribution model documented
+
+Technical Integration:
+- Ensure product info (price, stock) syncs across platforms
+- Same SKUs trackable across TikTok Shop and Shopify
+
+Experience Mapping:
+- Document each funnel path
+- Test each path regularly (I call this "mystery shopping yourself")
+- Ensure mobile experience is consistent
+
+Pricing Strategy:
+- Decide: Same price everywhere? Or TikTok-exclusive offers?
+- Be intentional about channel strategy
+
+Retargeting:
+- Website visitors see TikTok retargeting ads
+- TikTok engagers receive email nurture if opted in
+Weekly checks on funnel consistency should be standard practice.` },
+              { id: "q38", question: "38. What KPIs would you track for TikTok Shop performance?", answer: `Revenue & Conversion:
+- Gross Merchandise Value (GMV)
+- Number of orders
+- Conversion rate (views to purchase)
+- Average Order Value (AOV)
+
+Content Performance:
+- Video views
+- Engagement rate (likes, comments, shares)
+- Click-through rate to product page
+- Video completion rate
+
+Affiliate/Creator:
+- Top performing affiliates
+- Commission costs as % of revenue
+- Number of active affiliates
+
+Live Shopping (if applicable):
+- Live viewers
+- Live engagement
+- Live conversion rate
+- GMV per live session
+
+Comparison Metrics:
+- TikTok Shop CAC vs. website CAC
+- TikTok Shop AOV vs. website AOV
+- Margin after TikTok fees and commissions
+I'd report weekly on core metrics and monthly on trends and insights.` },
+              { id: "q39", question: "39. How would you structure a content strategy for TikTok commerce?", answer: `Content Pillars:
+- Educational - Parenting tips, baby care guides (builds trust)
+- Product demonstrations - How to use, unboxing, features
+- Social proof - Customer testimonials, reviews, before/after
+- Behind-the-scenes - Manufacturing, quality control, team
+- Trending/Entertainment - Participating in trends with product tie-in
+
+Content Calendar:
+- 3-4 posts per week minimum
+- Mix of content types
+- Tied to product launches and campaigns
+
+Creator Strategy:
+- Identify mommy influencers aligned with brand
+- Mix of content: in-feed, live shopping, affiliate
+- Build long-term relationships vs. one-off posts
+
+Shoppable Integration:
+- Tag products in every relevant video
+- Clear CTAs without being too salesy
+- Pin top-performing shoppable videos
+
+Testing Approach:
+- Test different content styles
+- Track which content drives most shop visits
+- Double down on what works` },
+              { id: "q40", question: "40. TikTok Shop is cannibalizing our website sales. How would you handle this?", answer: `First, I'd determine if it's truly cannibalization or incremental growth.
+Analysis:
+- Are overall sales growing, or just shifting channels?
+- Compare total GMV + website revenue month-over-month
+- Survey customers: "Would you have purchased anyway?"
+
+If cannibalization is confirmed:
+Short-term Acceptance:
+- Some cannibalization may be acceptable if TikTok brings new customers
+- Calculate: Is a TikTok customer more or less valuable long-term?
+
+Strategic Differentiation:
+- Different product mix on TikTok vs. website
+- Website exclusives (bundles, personalization)
+- Loyalty program benefits tied to website
+
+Margin Consideration:
+- If TikTok margins are lower due to fees, this matters
+- Calculate true profitability per channel
+
+Customer Journey Strategy:
+- Use TikTok for acquisition
+- Push towards website for retention (better data, higher margins)
+- CRM captures email for website re-engagement` },
+              { id: "q41", question: "41. Our TikTok affiliate commissions are eating into margins. How do you balance growth vs. profitability?", answer: `Immediate Analysis:
+- What's the blended commission rate?
+- What's LTV of affiliate-acquired customers?
+- Are affiliates driving new customers or existing ones?
+
+Optimization Strategies:
+- Tiered Commission Structure: Lower for high-volume, higher for top quality.
+- Product-Based Commission: Higher on high-margin products.
+- New Customer Bonuses: Higher commission for genuinely new customers.
+- LTV Consideration: If repeat rate is high, short-term hit is okay.
+- Reduce Dependency: Build organic presence.
+- Negotiate with Top Affiliates: Long-term partnership with fixed rates.` },
+              { id: "q42", question: "42. How would you attribute revenue between TikTok organic, TikTok ads, and TikTok Shop?", answer: `Attribution across TikTok touchpoints is complex:
+Technical Setup:
+- TikTok Pixel on website (properly configured)
+- UTM parameters on all website links
+- Unique discount codes per channel for validation
+
+Attribution Model:
+- Last-click: Simple but undervalues awareness
+- View-through: Accounts for people who watched but didn't click
+I prefer a blended view: Give credit to first touch AND last touch.
+
+Practical Attribution Framework:
+Purchase Location | Attribution
+TikTok Shop direct | Attribute to last video viewed
+Website from TikTok ad | Attribute to TikTok Ads
+Website from organic link | Attribute to TikTok Organic
+Website with TikTok code | Validate channel by code` }
+            ]
+          },
+          {
+            section: "JD-SPECIFIC: CRM & LIFECYCLE MARKETING",
+            items: [
+              { id: "q43", question: "43. What CRM platforms have you used?", answer: `I've worked with several platforms:
+- Email Marketing Automation: Mailchimp, SendGrid, and exposure to Klaviyo.
+- CRM/CDP: HubSpot (marketing features), Salesforce (basic).
+- Marketing Automation: Various proprietary systems at Digi.
+I'm familiar with the concepts—segmentation, flows, triggers, and lifecycle staging. The specific platform UI is learnable; the strategic thinking transfers. For this role, I understand Klaviyo is industry-standard for Shopify DTC.` },
+              { id: "q44", question: "44. What's a welcome flow?", answer: `A welcome flow is an automated email sequence triggered when someone subscribes or makes their first purchase.
+Typical Structure:
+- Email 1 (Immediate): Thank you, deliver discount, introduce brand
+- Email 2 (Day 2): Brand story, values, what makes you different
+- Email 3 (Day 4): Product education, bestsellers, social proof
+- Email 4 (Day 7): Reminder of discount expiration, urgency
+For baby products, I'd add safety credentials and parent testimonials. These flows typically have 50%+ open rates.` },
+              { id: "q45", question: "45. What's the purpose of an abandoned cart email?", answer: `Abandoned cart emails recover potential lost revenue by catching people while intent is still warm.
+Typical Flow:
+- Email 1 (1-2 hours): Simple reminder, product image, link to cart
+- Email 2 (24 hours): Address objections, add reviews/testimonials
+- Email 3 (48-72 hours): Offer incentive (discount, free shipping) if needed
+Key stats: Average abandonment is 70%; recovery rate is 5-15%. For Hoppi, I'd test whether incentives are necessary for essentials like diapers.` },
+              { id: "q46", question: "46. How would you segment customers for lifecycle marketing?", answer: `Primary Segmentation:
+By Purchase Behavior: Never purchased, first-time, repeat (2-3), loyal (4+), lapsed.
+By RFM: High value/recent/frequent (VIP), High value/not recent (Win-back), Low value/recent (Upsell).
+By Product Category: Diaper buyers, bundle vs single purchasers.
+By Engagement: Openers vs non-openers, clickers vs non-clickers.
+For Baby Products: Baby age/stage (newborn, 6m, 1y), first-time vs experienced parents.` },
+              { id: "q47", question: "47. Walk me through an ideal email automation flow for a new customer.", answer: `Post-Purchase Welcome Series:
+- Email 1 - Order Confirmation (Immediate): Transactional + brand values.
+- Email 2 - Shipping Confirmation: Tracking + usage tips preview.
+- Email 3 - Product Arrival (3-5 days): "How's your order?" + usage guides.
+- Email 4 - Review Request (7-10 days): Easy one-click rating + incentive.
+- Email 5 - Cross-sell (14 days): Related products + bundle offer.
+- Email 6 - Replenishment Reminder: For diapers, based on typical 30-day usage.` },
+              { id: "q48", question: "48. How would you design a win-back campaign for lapsed customers?", answer: `Define lapse threshold (e.g., 45-60 days for diapers).
+Win-Back Flow:
+- Email 1 - "We miss you" (At lapse): Emotional connection, brand value reminder.
+- Email 2 - "What's new" (5 days later): New products, reasons to come back, light incentive.
+- Email 3 - "Last chance" (10 days later): Stronger incentive (15-20% off), urgency.
+- Email 4 - "Feedback request" (If no action): Survey to understand why they haven't returned.
+For baby products, consider if the child aged out and offer products for the next stage.` },
+              { id: "q49", question: "49. What's your approach to increasing repeat purchase rate?", answer: `Strategy:
+1. Subscription Model: Subscribe & save for consumables like diapers.
+2. Replenishment Reminders: Automated based on purchase history.
+3. Loyalty Program: Points for purchases, VIP tiers.
+4. Cross-sell/Upsell: Related products post-purchase.
+5. Content & Community: Valuable parenting content, building emotional connection.
+6. Post-Purchase Experience: Unboxing experience, proactive service.
+Measurement: Track repeat purchase rate by cohort and LTV trends.` },
+              { id: "q50", question: "50. How do you personalize communications at scale?", answer: `Levels of Personalization:
+- Level 1 - Basic: First name, dynamic blocks based on browsing.
+- Level 2 - Behavioral: "You viewed this" reminders, category-specific messaging.
+- Level 3 - Predictive: Predicted next purchase date, algorithm recommendations.
+For Baby Products: Age-based content (newborn vs toddler), stage-based recommendations.
+Technical: Klaviyo conditional blocks, dynamic product feeds.` },
+              { id: "q51", question: "51. What metrics do you use to measure CRM effectiveness?", answer: `Email Performance: Open rate, CTR, CTOR, unsubscribe rate (<0.5%).
+Revenue Metrics: Revenue per email, channel-attributed revenue, % of total revenue.
+Lifecycle Metrics: Repeat purchase rate, LTV, time between purchases, churn rate.
+Flow-Specific: Welcome conversion, abandoned cart recovery, win-back success.
+Health Metrics: List growth, deliverability, engagement over time.` },
+              { id: "q52", question: "52. Our email open rate is 12% and declining. Diagnose and fix it.", answer: `Diagnosis:
+- Technical: Deliverability issues, spam rates, blacklists, promotion tab landing.
+- List Health: Removing unengaged subscribers, acquisition quality.
+- Content: Subject line relevance, frequency, value vs promo balance.
+30-Day Fix: Audit deliverability (W1), Clean list (W1-2), A/B test subject lines (W2-4), Reduce frequency (W2). Target: 18-20% within 90 days.` },
+              { id: "q53", question: "53. Customers say they receive too many emails but leadership wants more touchpoints. How do you handle this?", answer: `Approach:
+1. Present Data: Show unsubscribe trends and declining revenue per email.
+2. Smarter, Not More: Increase relevance via personalization.
+3. Channel Diversification: Use SMS for urgent, Push for app users, Retargeting for soft touches.
+4. Segmented Frequency: High engagers get more, low engagers get fewer.
+5. Preference Center: Let customers choose frequency.
+"I share the goal of more touchpoints. But 10 emails with low engagement is worse than 6 with high engagement."` },
+              { id: "q54", question: "54. How would you build a loyalty program from scratch with limited budget?", answer: `Phase 1 - MVP: Points-based system (RM spent = points) for simple discount redemptions.
+Phase 2 - Tiered: Bronze/Silver/Gold based on annual spend.
+Key Features: Easy to understand, visible progress, achievable first rewards, referral component.
+Low-Budget Tactics: Early access to sales, exclusive content, birthday perks.
+Baby Product Specific: Milestone rewards (every 5th purchase), surprise free samples.` },
+              { id: "q55", question: "55. How do you balance promotional emails vs. content/value emails?", answer: `Framework: 70/30 Rule.
+70% Value Content: Parenting tips, milestone info, expert advice, user stories.
+30% Promotional: Sales, launches, limited-time deals.
+Implementation: Alternate between tips and promos. Track which content emails drive purchases indirectly. Monitor unsubscribe rates by type.` }
+            ]
+          },
+          {
+            section: "DATA & ANALYTICS",
+            items: [
+              { id: "q56", question: "56. How comfortable are you with Google Analytics?", answer: `Very comfortable. Used for traffic analysis, conversion tracking, audience segmentation, and campaign attribution. Worked extensively with Universal Analytics and have transitioned to GA4. Experienced with GTM and Looker Studio for visualization.` },
+              { id: "q57", question: "57. What's the difference between GA4 and Universal Analytics?", answer: `Fundamental differences:
+- UA is session-based; GA4 is event-based.
+- UA is device-focused; GA4 is cross-platform.
+- UA attribution is last-click default; GA4 has data-driven.
+- UA is cookie-dependent; GA4 is privacy-first with modeling.
+GA4 Explorations feature is powerful once learned.` },
+              { id: "q58", question: "58. What metrics do you report on weekly?", answer: `For DTC:
+- Revenue: Total, by channel, vs target.
+- Traffic: Sessions, users, source breakdown.
+- Conversion: Rate by device and traffic source.
+- Funnel: Add to cart, checkout start, purchase.
+- Acquisition: CPA, ROAS, new vs returning.
+- Email: Open rate, click rate, revenue.` },
+              { id: "q59", question: "59. How do you identify drop-off points in a funnel?", answer: `Quantitative: Define funnel stages (Home → PDP → Cart → Checkout → Purchase). Measure drop-off % at each.
+Qualitative: Watch session recordings (Hotjar) of users who dropped. Check heatmaps for engagement gaps. Use on-site surveys ("What stopped you?").
+Output: Prioritized list of leaks with hypothesized solutions.` },
+              { id: "q60", question: "60. Walk me through how you'd set up tracking for a new campaign.", answer: `1. Define Success: What's the goal (Purchase, lead)?
+2. UTM Structure: Consistent Source/Medium/Campaign/Content naming.
+3. Tracking Implementation: Verify pixel/tags, set GA4 conversion events.
+4. Dashboard Prep: UTM-filtered reports.
+5. Monitoring: Daily checks for anomalies.
+6. Post-Campaign: Full analysis vs KPIs.` },
+              { id: "q61", question: "61. How do you use cohort analysis for DTC?", answer: `Groups customers by acquisition month. Tracks behavior (retention, repurchase) over time.
+Use Cases: Measure retention impact, compare acquisition channel quality (TikTok vs Meta), understand seasonal LTV patterns.
+Example: "TikTok customers have 20% lower retention; adjust targeting."` },
+              { id: "q62", question: "62. What's your approach to attribution modeling?", answer: `Models: Last-click, First-click, Linear, Time-decay, Position-based, Data-driven.
+Approach:
+- Know limitations (privacy changes).
+- Use multiple views (first vs last touch).
+- Focus on trends for directional decisions.
+- Supplement with incrementality testing (holdouts).` },
+              { id: "q63", question: "63. How do you present data insights to non-technical stakeholders?", answer: `Principles:
+- Lead with "So What" (outcomes first).
+- Simplify language (avoid jargon).
+- Visualize (charts over tables).
+- Provide context (comparisons to goals).
+- Actionable recommendations (tell them what to do).` },
+              { id: "q64", question: "64. Our GA4 and Shopify data don't match. Why might that be, and how would you reconcile them?", answer: `Reasons: Attribution windows, ad blockers, refunds (Shopify has them, GA4 doesn't), user identification (cookies vs orders).
+Reconciliation: Accept Shopify for revenue/financials. Use GA4 for behavior and directional attribution. Know your variance ratio (e.g., GA4 captures 90% of orders).` },
+              { id: "q65", question: "65. How would you measure the true incrementality of your marketing efforts?", answer: `Methods:
+- Holdout Tests: Exclude random % from ads.
+- Geo Experiments: Turn off marketing in specific regions.
+- Pre/Post Analysis: Account for trends/seasonality.
+- MMM: Statistical models for large budgets.
+Incrementality identifies sales that wouldn't have happened without the ad.` },
+              { id: "q66", question: "66. We have limited data (new brand). How do you make decisions without statistical significance?", answer: `Strategies:
+- Directional Decisions: Act on 80% confidence.
+- Qualitative Data: Watch session recordings and customer feedback.
+- Industry Benchmarks: Compare to standards.
+- Bigger Swings: Test major variations.
+- Expert Judgment: Use proven patterns. Iterate over time.` },
+              { id: "q67", question: "67. How do you separate correlation from causation in your analysis?", answer: `Avoid traps by:
+- Looking for confounding variables (seasonality, payday week).
+- Checking time sequence (did cause happen before effect?).
+- Using control groups (holdouts).
+- Looking for logical mechanisms (why would X cause Y?).
+Always state "this correlation suggests..." rather than "this proves..."` }
+            ]
+          },
+          {
+            section: "CROSS-FUNCTIONAL & PROJECT MANAGEMENT",
+            items: [
+              { id: "q68", question: "68. How do you work with designers and developers?", answer: `Principles: Clear briefs (the "why"), respect expertise, provide data context, use visual examples, and give iterative feedback early. Understand technical constraints and involve developers early in planning.` },
+              { id: "q69", question: "69. Tell me about a time you collaborated with other teams.", answer: `At Digi, led a launch across Marketing, Product, IT, Sales, and Service. Used a RACI chart, weekly syncs, and a shared Slack channel. Result: Launched on time, 34% digital growth. "Best coordination we've had."` },
+              { id: "q70", question: "70. How do you manage agency relationships?", answer: `Onboarding with clear SOW and KPIs. Weekly calls with agenda, written briefs for every project, and monthly/quarterly performance reviews. Avoid micromanaging tactics; manage outcomes.` },
+              { id: "q71", question: "71. How do you prioritize when you have multiple campaigns launching simultaneously?", answer: `Impact vs Effort Matrix. Prioritize by revenue impact, strategic importance, and deadlines. Use time-blocking and batching. Seasonal campaigns (time-sensitive) usually go first.` },
+              { id: "q72", question: "72. How do you handle disagreements with stakeholders about marketing direction?", answer: `Disagree and commit. Listen first, present evidence-backed data, find common ground shared goals, and propose a test-based compromise (e.g., small pilot test). Execute decided strategy fully.` },
+              { id: "q73", question: "73. Walk me through how you'd manage a product launch end-to-end.", answer: `Phase 1: Planning (4-6w out) - Goals/KPIs.
+Phase 2: Pre-Launch (2-4w) - Assets, tracking, affiliates.
+Phase 3: Soft Launch (1w) - VIP access, feedback.
+Phase 4: Launch Day - Content push, monitor.
+Phase 5: Post-Launch - Sustaining, analysis, optimization.` },
+              { id: "q74", question: "74. The creative team is overloaded and can't deliver assets on time. What do you do?", answer: `Assess and prioritize critical path items. Reduce scope (fewer variations). Seek alternative resources (agency, stock). Communicate realistic expectations. Solve root cause via earlier briefs next time.` },
+              { id: "q75", question: "75. Performance marketing wants one strategy, brand wants another. How do you align them?", answer: `Unified goal: strong brands convert better. Propose balanced allocation (60-70% performance, 30-40% brand). Track unified metrics (branded search growth). Test creative that serves both ends.` },
+              { id: "q76", question: "76. How do you get buy-in from leadership for experiments that might fail?", answer: `Reframe: failing to test is the real failure. Tie to business problems, define "experiment" with contained risk, quantify potential upside, and show a controlled measurement process.` }
+            ]
+          },
+          {
+            section: "STRATEGY & BUSINESS QUESTIONS",
+            items: [
+              { id: "q77", question: "77. What's the difference between DTC and marketplace selling?", answer: `DTC gives you relationship/data ownership and higher margins. Marketplace provides reach and trust but limits data and branding. Best strategy: Omnichannel (Marketplace for acquisition, DTC for retention/profit).` },
+              { id: "q78", question: "78. What trends are you seeing in e-commerce right now?", answer: `Social commerce (TikTok Shop), first-party data focus, subscription models, AI personalization, sustainability awareness, BNPL, and mobile-first dominance. For Hoppi, subscriptions and TikTok Shop are key.` },
+              { id: "q79", question: "79. How would you balance customer acquisition vs. retention spend?", answer: `Newer brands focus more on acquisition (60-70%); established brands shift to retention (50-50). Diapers have high repeat potential, so invest heavily in retention systems once acquired.` },
+              { id: "q80", question: "80. If you had RM100K budget for 3 months, how would you allocate it?", answer: `45% Paid Social (Acquisition), 15% TikTok Shop/Affiliates, 15% Google (Search/Shopping), 10% Influencers/UGC, 5% CRM, 5% Creative, 5% Testing Reserve. Adjust based on performance.` },
+              { id: "q81", question: "81. How do you think about customer lifetime value (LTV)?", answer: `Definition: Total revenue over the relationship. Calculation: AOV × Frequency × Lifespan. Use Cases: Determines acquisition budget (LTV:CAC ratio), prioritizes VIP segments, and informs product bundling.` },
+              { id: "q82", question: "82. What's your approach to pricing strategy and promotions?", answer: `Pricing: Value-based, test conversion vs margin, use bundling.
+Promotions: Strategic, not constant (prevents training for sales). Use % off, free shipping, gift-with-purchase, or BOGO. Protect long-term brand value.` },
+              { id: "q83", question: "83. How would you approach entering a new market or launching a new product?", answer: `Product: Research → Soft launch (existing customers) → Full launch → Optimize.
+Market: Consider logistics, localization, payments, and competition. Start small, test with minimal investment, then scale.` },
+              { id: "q84", question: "84. Our CAC is higher than first-order AOV. Is that sustainable? How would you fix it?", answer: `Sustainable if LTV covers it. Fix by: optimizing ads/conversion (reduce CAC), checkout upsells/bundles (increase AOV), or strong retention/subscription flows (increase repeat rate).` },
+              { id: "q85", question: "85. Marketplaces (Shopee/Lazada) drive 80% of revenue. Why should we invest in DTC?", answer: `Margin protection, data ownership (CRM), direct relationship/branding, long-term risk mitigation (not platform-dependent), and higher LTV potential. "Diversifying for sustainability."` },
+              { id: "q86", question: "86. How would you compete against bigger brands with more budget?", answer: `Outsmart, don't outspend: niche focus (eco-friendly), agility, genuine community, authentic content (SEO/Long-tail), superior customer service, and leveraging the DTC direct relationship.` },
+              { id: "q87", question: "87. What would you do if leadership wanted to cut marketing budget by 50%?", answer: `Understand "why". Present impact data (X% revenue decline). Prioritize: cut experimental and lowest ROAS first. Protect retention and high-ROAS conversion. Shift focus to organic/CRM efforts.` }
+            ]
+          },
+          {
+            section: "COMPANY-SPECIFIC (HOPPI)",
+            items: [
+              { id: "q88", question: "88. What do you know about our products?", answer: `Malaysian baby/maternal brand. Essentials like diapers. Positioned as quality and value-focused. Sold via Shopify, Marketplaces, and TikTok Shop. Focused on Malaysian parents (moms) in the mid-to-premium segment.` },
+              { id: "q89", question: "89. Have you tried any Hoppi products?", answer: `No children, so no personal usage. However, I've researched your PDPs, social content, and customer reviews. I approach this professionally—my job is to understand the customer and execution excellence.` },
+              { id: "q90", question: "90. Who do you think our target customer is?", answer: `Primary: Malaysian moms (25-38), middle/upper-middle urban income, digitally savvy. Priorities: baby safety/comfort, convenience (subscriptions). Active on FB/IG/TikTok. Gift buyers and first-time parents are secondary.` },
+              { id: "q91", question: "91. What do you think are Hoppi's biggest marketing challenges?", answer: `Crowded category (big brands), building DTC vs Marketplace momentum, high CAC, maximizing LTV in a short diaper-years window, and the complexity of managing TikTok Shop/Affiliates.` },
+              { id: "q92", question: "92. How would you differentiate Hoppi from competitors?", answer: `Explore: Ingredient transparency/safety, brand story (Malaysian heritage), superior customer service/unboxing, or becoming the trusted #1 parenting content resource.` },
+              { id: "q93", question: "93. What would your 30-60-90 day plan look like at Hoppi?", answer: `0-30: Learn/Audit tools and data, identify drop-offs.
+30-60: Execute quick wins (CTAs, email fixes), begin A/B testing, improve TikTok listings.
+60-90: Scale complex CRM flows, execute TikTok content strategy, present roadmap.` },
+              { id: "q94", question: "94. What marketing channels do you think are underutilized for Hoppi?", answer: `TikTok (Organic/Shop), CRM/Email for retention, parenting content SEO, subscription models, and structured mom-to-mom referral programs.` },
+              { id: "q95", question: "95. If you looked at our website right now, what would you change first?", answer: `конструктивно: I'd check mobile conversion (thumb-friendly CTAs), verify if reviews/social proof are prominent enough, and ensure the guest checkout flow is frictionless. Data guide priorities.` },
+              { id: "q96", question: "96. Our category is crowded. How would you make Hoppi stand out?", answer: `Own a niche (e.g., "Malaysian Mom's Choice"), build authority through content, create parent communities, and make subscription the convenient default for parents.` },
+              { id: "q97", question: "97. What's one thing you'd tell us we're doing wrong (based on what you've seen)?", answer: `Opportunity check: Strengthen the DTC "Why buy direct" story vs marketplaces. Offer direct-exclusives, better loyalty rewards, or superior community access on Hoppi.com.` }
+            ]
+          },
+          {
+            section: "BEHAVIORAL / SITUATIONAL",
+            items: [
+              { id: "q98", question: "98. Tell me about a successful campaign you led.", answer: `CW Tech: SME business loans. Optimized funnel, redesigned targeting, mall partnership (O2O). Result: 47% CAC reduction, 38% conversion (3x benchmark), 3,200 leads.` },
+              { id: "q99", question: "99. What's your greatest professional achievement?", answer: `Building AEON's digital function from zero: launched first site (42k+ impressions), improved team efficiency by 90%, integrated payments. Proved digital works in traditional industries.` },
+              { id: "q100", question: "100. How do you stay updated on digital marketing trends?", answer: `Daily: X/LinkedIn/Google Blogs. Weekly: Marketing Brew/Hustle newsletters, podcasts. Hands-on: testing platform features, side projects, peer mentoring.` },
+              { id: "q101", question: "101. Tell me about a campaign that failed. What did you learn?", answer: `Opusin: Influencer campaign. Picked by followers, not niche fit. Sales zero. Learned: Vanity metrics ≠ results; audience fit/trust is paramount; tracking must be ready before launch.` },
+              { id: "q102", question: "102. Describe a time you had to convince someone to change their mind.", answer: `Digi: Sales wanted deep discounts. Used churn/LTV data to show discounts attract bad customers. Proposed 30-day trial instead. Result: better retention, bonus targets met.` },
+              { id: "q103", question: "103. How do you handle tight deadlines and pressure?", answer: `Prioritize ruthlessly (must vs nice-to-have). Break into small hourly milestones. Communicate early if at risk. Action reduces anxiety. 5-min breaks prevent burnout.` },
+              { id: "q104", question: "104. Tell me about a time you used data to change a strategy.", answer: `Digi: Cohort analysis found older professionals had higher ARPU/retention. Shifted budget from young segments to pros. Result: RM17 ARPU increase per customer.` },
+              { id: "q105", question: "105. Describe a situation where you had to learn something new quickly.", answer: `Joining AEON (Insurance): Studied BNM regs, motor insurance certification (Feb 2025), expert interviews. Launched site/onboarding in 90 days with zero previous industry background.` },
+              { id: "q106", question: "106. Tell me about a time you disagreed with your boss. What happened?", answer: `Opusin: Budget too low for scope. Shared risk analysis privately, proposed phased approach. Manager modified proposal, client accepted. Learned: disagree privately/data-backed.` },
+              { id: "q107", question: "107. Describe a situation where you had to deliver bad news to stakeholders.", answer: `CW Tech: Missing lead target. Reported early (week 7), owned it, analyzed why (targeting assumptions), presented recovery plan. Earned trust via transparency.` },
+              { id: "q108", question: "108. Tell me about a time you made a mistake that cost the company money.", answer: `Opusin: spend scale without tracking check. RM15k waste. Fixed immediately, owned it to client, offered partial refund. Created pre-launch checklist to prevent repeat.` },
+              { id: "q109", question: "109. How do you handle a situation where you don't have enough resources?", answer: `Prioritize high impact. Get creative (Canva vs Adobe). Build templates/automation. Communicate trade-offs to leadership and let them decide priorities.` },
+              { id: "q110", question: "110. Describe a time you had to manage conflicting priorities from different stakeholders.", answer: `Digi: Product (features) vs Sales (discounts) vs Brand (story). Created integrated solution: tiered campaign satisfying all three phases. Result: successful launch, all KPIs met.` }
+            ]
+          },
+          {
+            section: "TECHNICAL / HANDS-ON",
+            items: [
+              { id: "q111", question: "111. If I gave you access to our Shopify backend right now, what would you look at first?", answer: `First 15m: Conversion dashboard (by device), traffic sources, checkout drop-off rates, best-sellers with low CVR, and repeat purchase rate. Identify the biggest revenue leak.` },
+              { id: "q112", question: "112. How would you set up a UTM tracking structure for our campaigns?", answer: `lowercase-kebab-case. Source/Medium/Campaign/Content/Term. Maintain a central UTM log spreadsheet for team alignment. Mandatory for every external link.` },
+              { id: "q113", question: "113. Walk me through how you'd build an abandoned cart flow in Klaviyo.", answer: `Trigger: Cart abandon >1hr. Email 1 (1hr): Simple reminder. Email 2 (24hr): Objection handling/reviews. Email 3 (48hr): Incentive + urgency. Exit on purchase.` },
+              { id: "q114", question: "114. How would you structure a product feed for TikTok Shop?", answer: `Titles: Benefit-led keywords. Images: lifestyle (baby in diaper). Sync stock with Shopify. Address parent safety concerns in descriptions. Sync SKUs for tracking.` },
+              { id: "q115", question: "115. What's your process for keyword research for e-commerce SEO?", answer: `Seed keywords → Expand with tools (Keyword Planner) → Categorize by Intent (Product vs Category vs Info) → Prioritize by volume/difficulty → Map to site pages.` }
+            ]
+          },
+          {
+            section: "CULTURE FIT & CLOSING",
+            items: [
+              { id: "q116", question: "116. What's your working style?", answer: `Self-starter, data-informed but comfortable with intuition. Collaborative and results-focused. Prefer overcommunication. Flexible hours—I care about outcomes, not presenteeism.` },
+              { id: "q117", question: "117. How do you handle feedback and criticism?", answer: `Listen first, assume positive intent, clarify with examples, separate emotion, and act on it. Feedback without action is just noise.` },
+              { id: "q118", question: "118. What motivates you?", answer: `Impact (seeing numbers move), learning (growth/new industries), ownership (trust to decide), and purpose (helping parents).` },
+              { id: "q119", question: "119. Where do you see yourself in 3-5 years?", answer: `Growth with Hoppi: DTC channel as a major driver, systems I built scaling the team, and taking on Head of Marketing / CMO trajectory leadership roles.` },
+              { id: "q120", question: "120. What questions do you have for us?", answer: `Success definitions after 6m, current biggest team challenge, DTC performance vs marketplaces, and leadership's vision for the next 3 years.` }
+            ]
+          },
+          {
+            section: "CURVEBALL / TRICK QUESTIONS",
+            items: [
+              { id: "q121", question: "121. What would you do in your first week if you had zero onboarding?", answer: `Self-orient: get access, read docs. Learn from people: introductory Stakeholder coffee chats. Quick data audit: reports and baseline. Fresh perspective is an opportunity.` },
+              { id: "q122", question: "122. If you could only focus on ONE metric, what would it be and why?", answer: `Revenue. If pushed: Customer Lifetime Value (LTV) because it captures acquisition, retention, AOV, and loyalty—the healthiest growth metric.` },
+              { id: "q123", question: "123. What's a popular marketing tactic you think is overrated?", answer: `Chasing vanity metrics (likes/followers) without business outcomes. Brand awareness without measurement. Complicated tech stacks that go unused.` },
+              { id: "q124", question: "124. What would make you quit this job within 6 months?", answer: `Misalignment on values (ethics), zero autonomy (micromanagement), or broken promises (role completely different than discussed).` },
+              { id: "q125", question: "125. If we gave you unlimited budget, what would you do differently?", answer: `In-house video/UGC scale, best-in-class MarTech (CDP), broader awareness sponsorships, more experiments with higher tolerance for learning.` },
+              { id: "q126", question: "126. What's something you're not good at?", answer: `Patience with slow bureaucracy. Managing by focusing on what I can control and small wins. Also Design—I rely on professionals and tools like Canva.` },
+              { id: "q127", question: "127. Why shouldn't we hire you?", answer: `If you need direct Shopify experience day 1, I have a slight learning curve. Response: strategic principles transfer, and I'm a fast, motivated learner.` },
+              { id: "q128", question: "128. What will you do if you don't get this job?", answer: `Continue search for the right fit. Seek feedback for learning. Stay positive—every interview is a learning experience.` }
+            ]
+          }
+        ];
+
+        const HighlightedText = ({ text, searchTerms }) => {
+          if (!searchTerms.length || !text) return <>{text}</>;
+          const escapedTerms = searchTerms
+            .filter(term => term.length > 0)
+            .map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+          if (!escapedTerms.length) return <>{text}</>;
+          const regex = new RegExp(`(${escapedTerms.join('|')})`, 'gi');
+          const parts = text.split(regex);
+          return (
+            <>
+              {parts.map((part, i) => 
+                regex.test(part) ? (
+                  <mark key={i} className="bg-yellow-200 text-slate-900 px-0.5 rounded-sm shadow-sm">{part}</mark>
+                ) : part
+              )}
+            </>
+          );
+        };
+
+        const SmartRenderer = ({ content, searchTerms }) => {
+          const lines = content.split('\n');
+          const elements = [];
+          
+          lines.forEach((line, index) => {
+            if (line.trim().startsWith('"')) {
+              elements.push(
+                <blockquote key={index} className="my-4 border-l-4 border-slate-300 pl-4 italic text-slate-600 leading-relaxed">
+                  <HighlightedText text={line} searchTerms={searchTerms} />
+                </blockquote>
+              );
+              return;
+            }
+
+            if (line.trim().startsWith('-')) {
+              elements.push(
+                <li key={index} className="ml-4 list-disc text-slate-700 font-medium">
+                  <HighlightedText text={line.replace('-', '').trim()} searchTerms={searchTerms} />
+                </li>
+              );
+              return;
+            }
+
+            if (line.trim()) {
+              elements.push(
+                <p key={index} className="mb-2 text-slate-700 leading-relaxed font-medium">
+                  <HighlightedText text={line} searchTerms={searchTerms} />
+                </p>
+              );
+            } else {
+              elements.push(<div key={index} className="h-4" />);
+            }
+          });
+
+          return <div className="space-y-1">{elements}</div>;
+        };
+
+        function App() {
+          const [searchTerm, setSearchTerm] = useState('');
+          const [isSidebarOpen, setSidebarOpen] = useState(false);
+          const [activeId, setActiveId] = useState(null);
+
+          useEffect(() => {
+            if (typeof lucide !== 'undefined') {
+              lucide.createIcons();
+            }
+          });
+
+          const searchKeywords = useMemo(() => {
+            return searchTerm.trim().split(/\s+/).filter(t => t.length > 0);
+          }, [searchTerm]);
+
+          const filteredData = useMemo(() => {
+            if (!searchTerm.trim()) return STUDY_DATA;
+            return STUDY_DATA.map(section => ({
+              ...section,
+              items: section.items.filter(item => {
+                const content = (item.question + ' ' + item.answer).toLowerCase();
+                return searchKeywords.every(k => content.includes(k.toLowerCase()));
+              })
+            })).filter(section => section.items.length > 0);
+          }, [searchTerm, searchKeywords]);
+
+          const scrollToSection = (id) => {
+            const el = document.getElementById(id);
+            if (el) {
+              const offset = 100;
+              const bodyRect = document.body.getBoundingClientRect().top;
+              const elementRect = el.getBoundingClientRect().top;
+              const elementPosition = elementRect - bodyRect;
+              const offsetPosition = elementPosition - offset;
+              window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+              setSidebarOpen(false);
+              setActiveId(id);
+            }
+          };
+
+          return (
+            <div className="min-h-screen bg-white flex flex-col font-sans text-slate-900 selection:bg-blue-100">
+              <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+                <div className="max-w-screen-2xl mx-auto px-6 h-16 flex items-center gap-6">
+                  <button onClick={() => setSidebarOpen(true)} className="lg:hidden p-2 -ml-2 hover:bg-slate-100 rounded-lg">
+                    <i data-lucide="menu" className="w-5 h-5"></i>
+                  </button>
+                  <div className="flex items-center gap-3 min-w-max">
+                    <div className="w-8 h-8 bg-pink-500 rounded-lg flex items-center justify-center text-white shadow-lg">
+                        <i data-lucide="heart" className="w-4 h-4"></i>
+                    </div>
+                    <span className="font-bold text-lg tracking-tight hidden sm:inline uppercase tracking-widest">Hoppi Wiki</span>
+                  </div>
+                  <div className="flex-1 relative group">
+                    <i data-lucide="search" className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-500 transition-colors w-[18px] h-[18px]"></i>
+                    <input
+                      type="text"
+                      placeholder="Search CRO, TikTok Shop, CRM, Hoppi, ROI..."
+                      className="w-full pl-11 pr-4 py-2.5 bg-slate-100 border-2 border-transparent focus:border-blue-500 focus:bg-white rounded-2xl outline-none transition-all text-sm font-medium"
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                  </div>
+                </div>
+              </header>
+
+              <div className="max-w-screen-2xl mx-auto w-full flex-1 flex">
+                <aside className={`
+                  fixed inset-y-0 left-0 z-[60] w-80 bg-white border-r border-slate-200 p-6 
+                  transform transition-transform lg:sticky lg:top-16 lg:h-[calc(100vh-64px)] lg:translate-x-0
+                  ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}
+                `}>
+                  <div className="flex items-center justify-between mb-8 lg:hidden">
+                    <span className="font-bold text-xl uppercase tracking-tighter">Guide Content</span>
+                    <button onClick={() => setSidebarOpen(false)} className="p-2 hover:bg-slate-100 rounded-lg">
+                        <i data-lucide="x" className="w-5 h-5"></i>
+                    </button>
+                  </div>
+
+                  <nav className="space-y-8 overflow-y-auto pr-2 h-full lg:h-[calc(100vh-140px)] sidebar-scroll">
+                    {STUDY_DATA.map((section) => (
+                      <div key={section.section}>
+                        <h4 className="text-[11px] font-black text-slate-900 uppercase tracking-[0.15em] mb-4 px-3 bg-slate-50 py-2 rounded-lg border border-slate-100 shadow-sm">
+                          {section.section}
+                        </h4>
+                        <div className="space-y-1.5">
+                          {section.items.map((item) => {
+                             const qNum = item.question.match(/^\d+/)?.[0];
+                             const qLabel = qNum ? qNum + ")" : "•";
+                             const qContent = item.question.replace(/^\d+\.?\s*/, '');
+
+                             return (
+                              <button
+                                key={item.id}
+                                onClick={() => scrollToSection(item.id)}
+                                className={`
+                                  w-full text-left px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-all flex items-start gap-2.5 group
+                                  ${activeId === item.id ? 'bg-blue-50 text-blue-700' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}
+                                `}
+                              >
+                                <span className="flex-shrink-0 opacity-60 tabular-nums">
+                                  {qLabel}
+                                </span>
+                                <span className="leading-relaxed break-words whitespace-normal">
+                                  {qContent}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </nav>
+                </aside>
+
+                <main className="flex-1 px-6 lg:px-16 py-12 bg-slate-50/30">
+                  {filteredData.length === 0 ? (
+                    <div className="flex flex-col items-center justify-center py-32 text-center">
+                      <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mb-6 shadow-sm border border-slate-200">
+                        <i data-lucide="search" className="text-slate-300 w-8 h-8"></i>
+                      </div>
+                      <h3 className="text-xl font-bold text-slate-900 uppercase tracking-tighter">No answers match your search</h3>
+                      <button onClick={() => setSearchTerm('')} className="mt-6 px-6 py-2 bg-slate-900 text-white rounded-xl text-sm font-bold hover:bg-slate-800 transition-colors">
+                        Reset Filters
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="max-w-3xl mx-auto space-y-24">
+                      {filteredData.map((section) => (
+                        <div key={section.section} className="space-y-12">
+                          <div className="border-b-2 border-slate-900 pb-4 inline-block">
+                            <h2 className="text-sm font-black text-slate-900 uppercase tracking-widest">{section.section}</h2>
+                          </div>
+
+                          <div className="space-y-20">
+                            {section.items.map((item) => (
+                              <article key={item.id} id={item.id} className="scroll-mt-24 group">
+                                <header className="mb-6">
+                                  <div className="flex items-center gap-2 text-pink-600 mb-3 font-mono text-[10px] font-bold uppercase tracking-widest">
+                                    <i data-lucide="zap" className="w-3 h-3"></i> STRATEGIC DTC PREP RESOURCE
+                                  </div>
+                                  <h3 className="text-3xl font-black text-slate-900 tracking-tight leading-[1.15]">
+                                    <HighlightedText text={item.question} searchTerms={searchKeywords} />
+                                  </h3>
+                                </header>
+
+                                <div className="border-l-4 border-slate-200 pl-8 ml-1 py-1 transition-colors group-hover:border-blue-500/20">
+                                  <SmartRenderer content={item.answer} searchTerms={searchKeywords} />
+                                </div>
+                              </article>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </main>
+              </div>
+
+              {isSidebarOpen && <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 lg:hidden" onClick={() => setSidebarOpen(false)} />}
+            </div>
+          );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
